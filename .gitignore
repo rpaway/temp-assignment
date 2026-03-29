@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env.bak/
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Testing
+.pytest_cache/
+.test_cache/
+htmlcov/
+.coverage
+coverage/
+*.lcov
+
+# Build and IDE
+.DS_Store
+.vscode/
+.idea/
+build/
+
+# Docker
+.docker/

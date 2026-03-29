@@ -1,0 +1,33 @@
+## TECHNICAL ASSESSMENT REPORT: AUTHENTICATION APP
+
+SETUP AND ARCHITECTURAL CHOICES
+The backend is built with Python using the FastAPI framework for high performance and automatic validation.
+I used SQLite for data persistence to ensure the app is self-contained and easy to review without external database setup.
+Authentication is handled via JWT (JSON Web Tokens) to maintain a stateless architecture, and passwords are encrypted using Bcrypt.
+The frontend is a React application built with TypeScript and Vite, providing type safety and a fast development experience.
+
+
+POTENTIAL WEAKNESSES AND PRODUCTION IMPROVEMENTS
+Security: For demo, JWT secret is hardcoded in the code. In production, it should move to environment variables.
+Scaling: SQLite is great for local tests but should be replaced by PostgreSQL for high-concurrency production environments.
+Session Safety: Tokens are currently in localStorage; moving to HttpOnly cookies would better prevent XSS attacks.
+
+
+FRONTEND STATE AND DATA-FLOW
+State management is handled via React's useState and useEffect hooks.
+This keeps the data flow simple: the App component manages the authentication token and user profile state, passing necessary data down to the AuthForm.
+
+
+TYPES AND CONTRACTS
+I used TypeScript interfaces on the frontend to strictly match the Pydantic models on the backend.
+This ensures that the data sent via Axios matches what the FastAPI endpoints expect, reducing runtime errors.
+
+
+SCENARIO 1: BRUTE-FORCE ATTACKS
+To mitigate brute-force attempts, I would implement rate limiting (using a tool like Redis, etc) to restrict login attempts per IP and introduce account lockouts after multiple failed tries.
+
+SCENARIO 2: SCALING TO MILLIONS OF REQUESTS
+To scale, I would:
+Deploy the app in a Kubernetes cluster for horizontal scaling.
+Use a Load Balancer to distribute traffic.
+Implement Redis for session caching and database query optimization.
